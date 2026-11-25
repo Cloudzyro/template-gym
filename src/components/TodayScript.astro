@@ -1,0 +1,46 @@
+---
+// Shows the block for today's weekday (in the gym's time zone) and marks the
+// matching tab. Without JavaScript the first day stays visible.
+import { site } from "../data/site";
+---
+
+<script is:inline define:vars={{ tz: site.timeZone }}>
+  (function () {
+    var names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    var short = new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: tz }).format(new Date());
+    var today = String(names.indexOf(short));
+    document.querySelectorAll("[data-today-scope]").forEach(function (scope) {
+      var blocks = scope.querySelectorAll("[data-day]");
+      var tabs = scope.querySelectorAll("[data-tab]");
+      function show(day, focus) {
+        blocks.forEach(function (b) {
+          b.hidden = b.getAttribute("data-day") !== day;
+        });
+        tabs.forEach(function (t) {
+          var on = t.getAttribute("data-tab") === day;
+          t.setAttribute("aria-selected", on ? "true" : "false");
+          t.tabIndex = on ? 0 : -1;
+          if (on && focus) t.focus();
+        });
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener("click", function () {
+          show(t.getAttribute("data-tab"));
+        });
+        t.addEventListener("keydown", function (e) {
+          var dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+          if (e.key === "Home") dir = -i;
+          if (e.key === "End") dir = tabs.length - 1 - i;
+          if (!dir) return;
+          e.preventDefault();
+          var next = tabs[(i + dir + tabs.length) % tabs.length];
+          show(next.getAttribute("data-tab"), true);
+        });
+      });
+      tabs.forEach(function (t) {
+        if (t.getAttribute("data-tab") === today) t.setAttribute("data-is-today", "");
+      });
+      show(today);
+    });
+  })();
+</script>

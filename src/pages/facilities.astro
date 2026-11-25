@@ -1,0 +1,90 @@
+---
+import Base from "../layouts/Base.astro";
+import { site, facilities } from "../data/site";
+---
+
+<Base title="Facilities" description="Lifting platforms, a conditioning floor, a mobility studio and the opening hours.">
+  <header class="page-head">
+    <div class="wrap">
+      <h1>Facilities</h1>
+      <p class="lede">12,000 square feet of rubber floor in an old foundry on {site.address.street.split(",")[0]}.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap grid">
+      <div>
+        <h2>Zones</h2>
+        <ul class="zones">
+          {facilities.zones.map((z) => <li><h3>{z.name}</h3><p>{z.text}</p></li>)}
+        </ul>
+      </div>
+      <aside>
+        <h2>Hours</h2>
+        <dl>
+          {site.hours.map((h) => <div><dt>{h.days}</dt><dd class="tnum">{h.time}</dd></div>)}
+        </dl>
+        <h2 class="mt">Also here</h2>
+        <ul class="amen">{facilities.amenities.map((a) => <li>{a}</li>)}</ul>
+        <p><a href={site.mapsUrl}>{site.address.street}, {site.address.city}</a></p>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: clamp(32px, 6vw, 96px);
+  }
+  h2 {
+    font-size: 2.25rem;
+  }
+  .mt {
+    margin-top: 48px;
+  }
+  .zones,
+  .amen {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .zones li {
+    padding-block: 20px;
+    border-top: 1px solid var(--line);
+  }
+  .zones h3 {
+    font-size: 2rem;
+    margin-bottom: 4px;
+  }
+  .zones p {
+    color: var(--ink-2);
+    margin: 0;
+  }
+  dl {
+    margin: 0;
+  }
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 12px;
+    border-top: 1px solid var(--line);
+  }
+  dd {
+    margin: 0;
+  }
+  .amen li {
+    padding-block: 8px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-2);
+  }
+  aside p {
+    margin-top: 24px;
+  }
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

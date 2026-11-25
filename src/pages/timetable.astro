@@ -1,0 +1,235 @@
+---
+import Base from "../layouts/Base.astro";
+import Bars from "../components/Bars.astro";
+import TodayScript from "../components/TodayScript.astro";
+import { site, timetable, classTypes } from "../data/site";
+import { formatTime } from "../lib";
+const typeOf = (id: string) => classTypes.find((t) => t.id === id)!;
+const endTime = (t: string, len: number) => {
+  const [h, m] = t.split(":").map(Number);
+  const total = h * 60 + m + len;
+  return `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+};
+---
+
+<Base title="Class timetable" description="Coached strength, conditioning and mobility classes every day of the week.">
+  <header class="page-head">
+    <div class="wrap">
+      <h1>Timetable</h1>
+      <p class="lede">Every class is coached and capped at twelve people. Members book ahead in the app; trial guests can just turn up five minutes early.</p>
+    </div>
+  </header>
+  <section class="section" data-today-scope>
+    <div class="wrap">
+      <div class="tabs" role="tablist" aria-label="Day of the week">
+        {
+          timetable.map((d, i) => (
+            <button type="button" role="tab" id={`tab-${d.day}`} aria-controls={`panel-${d.day}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} data-tab={String(d.day)}>
+              <span class="long">{d.name}</span>
+              <span class="short" aria-hidden="true">{d.name.slice(0, 3)}</span>
+              <span class="count tnum">{d.sessions.length}</span>
+            </button>
+          ))
+        }
+      </div>
+      {
+        timetable.map((d, i) => (
+          <div class="panel" role="tabpanel" id={`panel-${d.day}`} aria-labelledby={`tab-${d.day}`} data-day={String(d.day)} hidden={i !== 0}>
+            <table>
+              <caption class="visually-hidden">{d.name} classes</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Time</th>
+                  <th scope="col">Class</th>
+                  <th scope="col">Intensity</th>
+                  <th scope="col" class="hide-sm">Coach</th>
+                  <th scope="col" class="hide-sm">Where</th>
+                  <th scope="col"><span class="visually-hidden">Book</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                {d.sessions.map((s) => (
+                  <tr>
+                    <td class="tnum time">
+                      {formatTime(s.time)}
+                      <span class="muted"> to {formatTime(endTime(s.time, s.length))}</span>
+                    </td>
+                    <th scope="row">
+                      {typeOf(s.type).name}
+                      <span class="muted show-sm">{s.coach}</span>
+                    </th>
+                    <td><Bars level={typeOf(s.type).intensity} /></td>
+                    <td class="hide-sm">{s.coach}</td>
+                    <td class="hide-sm muted">{s.room}</td>
+                    <td class="book"><a href={site.bookingUrl}>Book<span class="visually-hidden"> {typeOf(s.type).name} at {formatTime(s.time)} on {d.name}</span></a></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))
+      }
+      <div class="key">
+        <h2>What the classes are</h2>
+        <dl>
+          {classTypes.map((t) => (
+            <div>
+              <dt><Bars level={t.intensity} /> {t.name}</dt>
+              <dd>{t.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+    <TodayScript />
+  </section>
+</Base>
+
+<style>
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    padding: 4px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-bottom: 24px;
+  }
+  [role="tab"] {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 12px;
+    font: inherit;
+    color: var(--ink-2);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition:
+      background-color 160ms var(--ease),
+      color 160ms var(--ease);
+  }
+  [role="tab"]:hover {
+    color: var(--ink);
+    background: var(--raised);
+  }
+  [role="tab"][aria-selected="true"] {
+    color: var(--ink);
+    background: var(--raised);
+    border-color: var(--line-strong);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+  [role="tab"][data-is-today] .long::after {
+    content: " today";
+    color: var(--accent);
+    font-size: 0.8125rem;
+  }
+  .short {
+    display: none;
+  }
+  .count {
+    color: var(--muted);
+    font-size: 0.8125rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 16px 12px 16px 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+  }
+  thead th {
+    font-weight: 400;
+    font-size: 0.8125rem;
+    color: var(--muted);
+    border-bottom-color: var(--line-strong);
+    padding-block: 8px;
+  }
+  tbody th {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.5rem;
+    line-height: 1.1;
+  }
+  .time {
+    white-space: nowrap;
+    width: 180px;
+  }
+  .book {
+    text-align: right;
+    width: 64px;
+  }
+  .book a {
+    color: var(--accent);
+  }
+  .show-sm {
+    display: none;
+  }
+  .key {
+    margin-top: 64px;
+  }
+  .key h2 {
+    font-size: 2.25rem;
+  }
+  .key dl {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 40px;
+    margin: 0;
+  }
+  .key div {
+    padding-block: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .key dt {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .key dd {
+    margin: 0;
+    color: var(--ink-2);
+  }
+  @media (max-width: 860px) {
+    .long {
+      display: none;
+    }
+    .short {
+      display: inline;
+    }
+    [role="tab"] {
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      padding: 6px 2px;
+    }
+    .hide-sm {
+      display: none;
+    }
+    .show-sm {
+      display: block;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 0.875rem;
+    }
+    .time {
+      width: auto;
+    }
+    .time .muted {
+      display: block;
+    }
+    .key dl {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

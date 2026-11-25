@@ -1,0 +1,382 @@
+---
+import Base from "../layouts/Base.astro";
+import Plates from "../components/Plates.astro";
+import Bars from "../components/Bars.astro";
+import TodayScript from "../components/TodayScript.astro";
+import { site, home, timetable, classTypes, memberships, trainers, facilities } from "../data/site";
+import { formatTime } from "../lib";
+const typeOf = (id: string) => classTypes.find((t) => t.id === id)!;
+const featured = memberships.plans.find((p) => p.featured) ?? memberships.plans[0];
+---
+
+<Base>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>{home.title}</h1>
+        <p class="lede">{home.text}</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="/trial">Start your free week</a>
+          <a class="btn btn-line" href="/timetable">See the timetable</a>
+        </div>
+      </div>
+      <aside class="today" data-today-scope aria-labelledby="today-h">
+        <div class="today-head">
+          <h2 id="today-h">Classes today</h2>
+          <a href="/timetable">Full week</a>
+        </div>
+        {
+          timetable.map((d, i) => (
+            <div data-day={String(d.day)} hidden={i !== 0}>
+              <p class="muted dayname">{d.name}</p>
+              <ul>
+                {d.sessions.map((s) => (
+                  <li>
+                    <span class="t tnum">{formatTime(s.time)}</span>
+                    <span class="c">{typeOf(s.type).name}</span>
+                    <Bars level={typeOf(s.type).intensity} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </aside>
+    </div>
+    <div class="plates-wrap"><Plates /></div>
+    <TodayScript />
+  </section>
+
+  <section class="stats">
+    <div class="wrap row">
+      {home.stats.map((s) => <p><span class="num tnum">{s.value}</span><span class="muted">{s.label}</span></p>)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Classes</h2>
+      <ul class="types">
+        {classTypes.map((t) => (
+          <li>
+            <div class="type-head">
+              <h3>{t.name}</h3>
+              <Bars level={t.intensity} />
+            </div>
+            <p>{t.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section member">
+    <div class="wrap member-grid">
+      <div>
+        <h2>One price, every class</h2>
+        <p class="lede">{featured.summary} {memberships.note}</p>
+        <a class="btn btn-line" href="/memberships">All memberships</a>
+      </div>
+      <div class="price-card">
+        <p class="pname">{featured.name}</p>
+        <p class="price tnum">${featured.price}<span class="muted"> a {featured.per}</span></p>
+        <ul>{featured.includes.map((x) => <li>{x}</li>)}</ul>
+        <a class="btn btn-primary" href={site.joinUrl}>Join online</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head-row">
+        <h2>Coaches</h2>
+        <a href="/trainers">Meet the team</a>
+      </div>
+      <ul class="coaches">
+        {trainers.map((t) => (
+          <li>
+            <p class="cname">{t.name}</p>
+            <p class="muted">{t.role} &middot; {t.focus}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section fac">
+    <div class="wrap fac-grid">
+      <h2>The floor</h2>
+      <ul>
+        {facilities.zones.map((z) => <li><h3>{z.name}</h3><p>{z.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-top: clamp(40px, 5vw, 64px);
+    background: var(--deep);
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.8fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .today {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    padding: 20px;
+  }
+  .today-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+  }
+  .today h2 {
+    font-size: 1.75rem;
+    margin: 0;
+  }
+  .today-head a {
+    font-size: 0.875rem;
+    color: var(--ink-2);
+  }
+  .dayname {
+    margin: 4px 0 12px;
+  }
+  .today ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .today li {
+    display: grid;
+    grid-template-columns: 72px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    padding-block: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .t {
+    color: var(--ink-2);
+  }
+  .plates-wrap {
+    margin-top: clamp(16px, 3vw, 32px);
+  }
+  .stats {
+    border-bottom: 1px solid var(--line);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .row p {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin: 0;
+    padding: 24px 0;
+  }
+  .row p + p {
+    padding-left: 24px;
+    border-left: 1px solid var(--line);
+  }
+  .num {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 2.5rem;
+    line-height: 1;
+  }
+  .types {
+    list-style: none;
+    margin: 32px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 0;
+    border-top: 1px solid var(--line-strong);
+  }
+  .types li {
+    padding: 24px 24px 24px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .types li:not(:nth-child(3n + 1)) {
+    padding-left: 24px;
+    border-left: 1px solid var(--line);
+  }
+  .types li:first-child {
+    grid-row: span 2;
+  }
+  .types li:first-child h3 {
+    font-size: 2.25rem;
+  }
+  .type-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .types p {
+    color: var(--ink-2);
+    margin: 0;
+  }
+  .types li:nth-child(4) {
+    padding-left: 24px;
+    border-left: 1px solid var(--line);
+  }
+  .member {
+    background: var(--card);
+    border-block: 1px solid var(--line);
+  }
+  .member-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+    gap: clamp(32px, 6vw, 96px);
+    align-items: center;
+  }
+  .price-card {
+    background: var(--page);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-card);
+    padding: 24px;
+  }
+  .pname {
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .price {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 4rem;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .price .muted {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 1rem;
+  }
+  .price-card ul {
+    margin: 0 0 24px;
+    padding: 0;
+    list-style: none;
+  }
+  .price-card li {
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+    color: var(--ink-2);
+  }
+  .head-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .coaches {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--line-strong);
+  }
+  .coaches li {
+    padding: 20px 20px 0 0;
+  }
+  .coaches li + li {
+    padding-left: 20px;
+    border-left: 1px solid var(--line);
+  }
+  .cname {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.75rem;
+    line-height: 1.1;
+    margin-bottom: 4px;
+  }
+  .fac {
+    padding-top: 0;
+  }
+  .fac-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 32px;
+  }
+  .fac ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 32px;
+  }
+  .fac li {
+    padding-block: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .fac h3 {
+    margin-bottom: 4px;
+  }
+  .fac p {
+    color: var(--ink-2);
+    margin: 0;
+  }
+  @media (max-width: 960px) {
+    .hero-grid,
+    .member-grid,
+    .fac-grid {
+      grid-template-columns: 1fr;
+    }
+    .types {
+      grid-template-columns: 1fr 1fr;
+    }
+    .types li,
+    .types li:not(:nth-child(3n + 1)),
+    .types li:nth-child(4) {
+      padding: 20px 20px 20px 0;
+      border-left: 0;
+    }
+    .types li:first-child {
+      grid-row: auto;
+      grid-column: span 2;
+    }
+    .coaches {
+      grid-template-columns: 1fr 1fr;
+    }
+    .coaches li,
+    .coaches li + li {
+      padding: 16px 16px 16px 0;
+      border-left: 0;
+    }
+  }
+  @media (max-width: 600px) {
+    .row,
+    .types,
+    .fac ul,
+    .coaches {
+      grid-template-columns: 1fr;
+    }
+    .types li:first-child {
+      grid-column: auto;
+    }
+    .row p,
+    .row p + p {
+      padding: 16px 0;
+      border-left: 0;
+    }
+    .row p + p {
+      border-top: 1px solid var(--line);
+    }
+  }
+</style>

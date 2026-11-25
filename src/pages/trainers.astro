@@ -1,0 +1,87 @@
+---
+import Base from "../layouts/Base.astro";
+import { trainers } from "../data/site";
+---
+
+<Base title="Trainers" description="The coaches at Foundry Nine Fitness, their focus and certifications.">
+  <header class="page-head">
+    <div class="wrap">
+      <h1>Trainers</h1>
+      <p class="lede">Four full-time coaches who write the program, run the classes and remember what you lifted last week.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap list">
+      {
+        trainers.map((t, i) => (
+          <article>
+            <svg viewBox="0 0 200 240" role="img" aria-label={`Portrait placeholder for ${t.name}`}>
+              <rect width="200" height="240" fill="#1a1a1a"></rect>
+              <circle cx="100" cy="92" r="40" fill="#2e2e2e"></circle>
+              <path d="M28 240 C34 172 70 150 100 150 C130 150 166 172 172 240 Z" fill={i === 0 ? "#ff6a2b" : "#2e2e2e"}></path>
+            </svg>
+            <div>
+              <h2>{t.name}</h2>
+              <p class="muted">{t.role}, coaching here since {t.since}</p>
+              <p class="bio">{t.bio}</p>
+              <dl>
+                <div><dt>Focus</dt><dd>{t.focus}</dd></div>
+                <div><dt>Qualifications</dt><dd>{t.certs}</dd></div>
+              </dl>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px 40px;
+  }
+  article {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+  }
+  svg {
+    border-radius: 10px;
+    border: 1px solid var(--line);
+  }
+  h2 {
+    font-size: 2.25rem;
+    margin-bottom: 4px;
+  }
+  .bio {
+    color: var(--ink-2);
+  }
+  dl {
+    margin: 0;
+    font-size: 0.9375rem;
+  }
+  dl div {
+    padding-block: 8px;
+    border-top: 1px solid var(--line);
+  }
+  dt {
+    color: var(--muted);
+  }
+  dd {
+    margin: 0;
+  }
+  @media (max-width: 900px) {
+    .list {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 480px) {
+    article {
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: 16px;
+    }
+  }
+</style>

@@ -1,0 +1,11 @@
+---
+interface Props {
+  level: number;
+}
+const { level } = Astro.props;
+const words = ["", "Easy going", "Moderate", "Hard"];
+---
+
+<span class="bars" role="img" aria-label={`Intensity: ${words[level]}`} title={words[level]}>
+  {[1, 2, 3].map((n) => <i class={n <= level ? "on" : undefined}></i>)}
+</span>

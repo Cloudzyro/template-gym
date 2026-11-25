@@ -1,0 +1,52 @@
+---
+// A loaded barbell lying across the hero, drawn in steel tones with one orange
+// plate, so the gym needs no photo to look like a gym.
+const left = [
+  { w: 34, h: 210, c: "#2c2c2c" },
+  { w: 30, h: 210, c: "#ff6a2b" },
+  { w: 26, h: 176, c: "#3a3a3a" },
+  { w: 20, h: 140, c: "#4a4a4a" },
+  { w: 16, h: 104, c: "#5c5c5c" },
+];
+const cy = 116;
+let x = 70;
+const outerFirst = [...left].reverse();
+const leftPlates = outerFirst.map((p) => {
+  const r = { ...p, x };
+  x += p.w + 4;
+  return r;
+});
+const collarL = x + 4;
+const rightStart = 1530 - (x - 70);
+let rx = 1530;
+const rightPlates = outerFirst.map((p) => {
+  rx -= p.w;
+  const r = { ...p, x: rx };
+  rx -= 4;
+  return r;
+});
+---
+
+<svg class="plates" viewBox="0 0 1600 240" preserveAspectRatio="xMidYMax meet" role="img" aria-label="A barbell loaded with steel plates and one orange plate on each side, lying on the gym floor">
+  <rect x="0" y="224" width="1600" height="16" fill="#1a1a1a"></rect>
+  <rect x="20" y={cy - 6} width="1560" height="12" rx="3" fill="#8b8b8b"></rect>
+  <rect x="20" y={cy - 6} width="1560" height="3" rx="1.5" fill="#b5b5b5"></rect>
+  {Array.from({ length: 60 }, (_, i) => <rect x={600 + i * 6.7} y={cy - 6} width="2" height="12" fill="#7a7a7a"></rect>)}
+  <rect x={collarL} y={cy - 18} width="14" height="36" rx="3" fill="#9a9a9a"></rect>
+  <rect x={rightStart - 18} y={cy - 18} width="14" height="36" rx="3" fill="#9a9a9a"></rect>
+  {
+    [...leftPlates, ...rightPlates].map((p) => (
+      <g>
+        <rect x={p.x} y={cy - p.h / 2} width={p.w} height={p.h} rx="6" fill={p.c}></rect>
+        <rect x={p.x + 3} y={cy - p.h / 2 + 8} width="2" height={p.h - 16} rx="1" fill="rgba(255,255,255,0.12)"></rect>
+      </g>
+    ))
+  }
+</svg>
+
+<style>
+  .plates {
+    width: 100%;
+    height: auto;
+  }
+</style>

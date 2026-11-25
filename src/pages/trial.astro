@@ -1,0 +1,85 @@
+---
+import Base from "../layouts/Base.astro";
+import Form from "../components/Form.astro";
+import { site, trialForm } from "../data/site";
+---
+
+<Base title="Free trial week" description="Train free for a week at Foundry Nine Fitness. Any classes, plus open gym.">
+  <header class="page-head">
+    <div class="wrap">
+      <h1>Your first week is free</h1>
+      <p class="lede">Seven days of any classes and open gym. Tell us a little about you and a coach will text to set up your first visit.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap grid">
+      <Form subject={`Free trial request for ${site.name}`} submitLabel="Book my free week" thanks="You're in. A coach will text you within a day to plan your first visit.">
+        <div class="fields">
+          <label class="field"><span>Your name</span><input name="name" autocomplete="name" required /></label>
+          <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
+        </div>
+        <div class="fields">
+          <label class="field"><span>Mobile</span><input name="phone" type="tel" autocomplete="tel" required /></label>
+          <label class="field">
+            <span>Main goal</span>
+            <select name="goal">{trialForm.goals.map((g) => <option>{g}</option>)}</select>
+          </label>
+        </div>
+        <fieldset>
+          <legend>Best times for you</legend>
+          <div class="choices">
+            {trialForm.times.map((t) => <label class="choice"><input type="checkbox" name="times" value={t} />{t}</label>)}
+          </div>
+        </fieldset>
+        <label class="field"><span>Anything we should know <small>(old injuries, experience)</small></span><textarea name="notes" rows="4"></textarea></label>
+      </Form>
+      <aside>
+        <h2>How the week goes</h2>
+        <ol>
+          <li><strong>A short intro</strong><span>Twenty minutes with a coach: goals, any injuries, a tour.</span></li>
+          <li><strong>Any classes you like</strong><span>We'll suggest Foundations if you're new to barbells.</span></li>
+          <li><strong>No pressure at the end</strong><span>Join if it suits you. We won't keep calling if it doesn't.</span></li>
+        </ol>
+        <p class="muted">Bring trainers, water and a towel. Showers and lockers are on site.</p>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+  }
+  aside {
+    padding: 24px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+  }
+  aside h2 {
+    font-size: 2rem;
+  }
+  ol {
+    margin: 0 0 16px;
+    padding-left: 20px;
+  }
+  li {
+    margin-bottom: 16px;
+  }
+  li strong {
+    display: block;
+    font-weight: 500;
+  }
+  li span {
+    color: var(--ink-2);
+    font-size: 0.9375rem;
+  }
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
