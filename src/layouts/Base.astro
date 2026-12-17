@@ -25,7 +25,6 @@ const schema = {
     "@type": "PostalAddress",
     streetAddress: site.address.street,
     addressLocality: site.address.city,
-    addressRegion: site.address.region,
     postalCode: site.address.postal,
   },
 };
@@ -39,7 +38,7 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -65,7 +64,7 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
     <header class="top">
       <div class="wrap bar">
         <a class="brand" href="/" aria-label={`${site.name}, home`}>
-          <span class="mark" aria-hidden="true">9</span>
+          <span class="mark" aria-hidden="true">W</span>
           <span>{site.name}</span>
         </a>
         <nav aria-label="Main">
@@ -90,7 +89,7 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
       <div class="wrap cols">
         <div>
           <p class="fname">{site.name}</p>
-          <p class="muted">{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postal}</p>
+          <p class="muted">{site.address.street}<br />{site.address.city} {site.address.postal}</p>
           <p class="muted"><a href={`tel:${site.phone.replace(/[^\d+]/g, "")}`}>{site.phone}</a><br /><a href={`mailto:${site.email}`}>{site.email}</a></p>
         </div>
         <dl>

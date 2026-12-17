@@ -26,3 +26,7 @@ Slop level: light. Built against the signs from the start; the first render show
 
 screenshot-2: Timetable, today's tab selected
 screenshot-3: Memberships
+
+## UK edition (17 December 2026)
+
+Rewritten for a British gym: Wharfside Strength, Feeder Road, Bristol. UK English (programme, changing rooms), pounds including VAT, kilograms, UK coaching qualifications (UKSCA, British Weightlifting, British Rowing) and the Europe/London time zone for today's classes.

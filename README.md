@@ -1,4 +1,4 @@
-# Foundry Nine Fitness: gym website template
+# Wharfside Strength: gym website template
 
 A dark, bold website for a gym or fitness studio: a class timetable by day, memberships, trainers, facilities and a free trial form. Built with Astro as a fully static site.
 
@@ -37,7 +37,7 @@ pnpm preview   # serve the build
 - **Booking and joining:** set `bookingUrl` (Mindbody, Glofox, PushPress, Wodify or your own) and `joinUrl` (where people sign up) in `src/data/site.ts`.
 - **Trial form:** set `PUBLIC_FORM_ENDPOINT` to a form service address (Formspree, Basin, a Supabase function or similar). With no endpoint set, the form shows a short note and opens the visitor's email app addressed to your `email`.
 - **Site address:** set `SITE_URL` (for example `https://www.yourgym.com`) so the sitemap, canonical links and social previews use it.
-- **Colors and fonts:** the variables at the top of `src/styles/global.css`. Fonts are Big Shoulders Display and Chivo, self-hosted through Fontsource.
+- **Colours and fonts:** the variables at the top of `src/styles/global.css`. Fonts are Big Shoulders Display and Chivo, self-hosted through Fontsource.
 - **Photos:** coach portraits are SVG placeholders in `src/pages/trainers.astro`; the hero barbell is `src/components/Plates.astro`. Swap in your photos with Astro's `<Image>`.
 - **Social preview image:** replace `public/og.png` (1200 x 630).
 

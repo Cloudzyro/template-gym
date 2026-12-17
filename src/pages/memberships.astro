@@ -18,7 +18,7 @@ const order = [...memberships.plans].sort((a, b) => a.price - b.price);
           order.map((p) => (
             <article class:list={["plan", { featured: p.featured }]}>
               <h2>{p.name}</h2>
-              <p class="price tnum">${p.price}<span class="muted"> a {p.per}</span></p>
+              <p class="price tnum">£{p.price}<span class="muted"> a {p.per}</span></p>
               <p class="summary">{p.summary}</p>
               <ul>{p.includes.map((x) => <li>{x}</li>)}</ul>
               <a class:list={["btn", p.featured ? "btn-primary" : "btn-line"]} href={site.joinUrl}>Join {p.name}</a>

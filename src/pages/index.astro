@@ -79,7 +79,7 @@ const featured = memberships.plans.find((p) => p.featured) ?? memberships.plans[
       </div>
       <div class="price-card">
         <p class="pname">{featured.name}</p>
-        <p class="price tnum">${featured.price}<span class="muted"> a {featured.per}</span></p>
+        <p class="price tnum">£{featured.price}<span class="muted"> a {featured.per}</span></p>
         <ul>{featured.includes.map((x) => <li>{x}</li>)}</ul>
         <a class="btn btn-primary" href={site.joinUrl}>Join online</a>
       </div>
